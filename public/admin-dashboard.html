@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin — Kusuma Kost</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Font: Inter (Modern Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================================
+           ROOT VARIABLES & RESET
+           ============================================================ */
+        :root {
+            --green-dark: #5c9258;
+            --green-primary: #6fa86a;
+            --green-medium: #8dbc88;
+            --green-light: #b5d8b1;
+            --green-pale: #e3f1e1;
+            --green-transparent: rgba(92, 146, 88, 0.08);
+            --green-bg-light: #f0f7ef;
+            --white: #ffffff;
+            --gray-50: #f8f9fa;
+            --gray-100: #f1f3f5;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-500: #adb5bd;
+            --gray-600: #6c757d;
+            --gray-700: #495057;
+            --gray-800: #343a40;
+            --gray-900: #212529;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-800);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; transition: var(--transition); }
+
+        /* ============================================================
+           TOP NAVBAR (DARK GREEN)
+           ============================================================ */
+        .admin-navbar {
+            background: var(--green-dark);
+            padding: 0 24px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+        }
+
+        .admin-navbar .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--white);
+            font-weight: 800;
+            font-size: 1.2rem;
+            letter-spacing: 0.3px;
+        }
+
+        .admin-navbar .navbar-brand .brand-icon {
+            width: 38px; height: 38px;
+            background: rgba(255,255,255,0.15);
+            border-radius: var(--radius-sm);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; color: var(--white);
+        }
+
+        .admin-navbar .navbar-brand span {
+            font-size: 0.75rem; font-weight: 500; opacity: 0.7;
+            display: block; line-height: 1.2;
+        }
+
+        .admin-navbar .navbar-brand .brand-title {
+            font-size: 1.1rem; font-weight: 800; opacity: 1;
+        }
+
+        .nav-links {
+            display: flex; align-items: center; gap: 4px;
+            list-style: none; margin: 0; padding: 0;
+        }
+
+        .nav-links li a {
+            display: flex; align-items: center; gap: 6px;
+            padding: 8px 16px; border-radius: var(--radius-sm);
+            color: rgba(255,255,255,0.85);
+            font-size: 0.85rem; font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .nav-links li a:hover,
+        .nav-links li a.active {
+            background: rgba(255,255,255,0.15);
+            color: var(--white);
+        }
+
+        .nav-links li a i { font-size: 1rem; }
+
+        .admin-profile {
+            display: flex; align-items: center; gap: 12px;
+            cursor: pointer; padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            transition: var(--transition); position: relative;
+        }
+
+        .admin-profile:hover { background: rgba(255,255,255,0.1); }
+
+        .admin-profile .avatar {
+            width: 36px; height: 36px; border-radius: 50%;
+            background: var(--green-medium);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--white); font-weight: 700; font-size: 0.85rem;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .admin-profile .profile-info { color: var(--white); line-height: 1.3; }
+        .admin-profile .profile-info .name { font-size: 0.85rem; font-weight: 600; }
+        .admin-profile .profile-info .role { font-size: 0.7rem; opacity: 0.7; }
+        .admin-profile .chevron { color: rgba(255,255,255,0.6); font-size: 0.75rem; }
+
+        /* ============================================================
+           BANNER HERO (BERANDA STYLE)
+           ============================================================ */
+        .banner-hero {
+            position: relative;
+            width: 100%;
+            height: 380px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #2d5a2a, #5c9258);
+        }
+
+        .banner-hero .hero-fallback {
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, #2d5a2a 0%, #5c9258 50%, #3d6b3a 100%);
+            opacity: 0; transition: opacity 0.4s; z-index: 0;
+        }
+        .hero-bg[style*="display: none"] ~ .hero-fallback { opacity: 1; }
+
+        .banner-hero .hero-bg {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+            object-fit: cover; object-position: center;
+        }
+
+        .banner-hero .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(0,0,0,0.70) 0%,
+                rgba(0,0,0,0.35) 50%,
+                rgba(0,0,0,0.55) 100%
+            );
+            z-index: 1;
+        }
+
+        .banner-hero .hero-content {
+            position: relative; z-index: 2;
+            height: 100%;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            text-align: center; padding: 0 24px;
+        }
+
+        .banner-hero .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(92, 146, 88, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 6px 20px; border-radius: 50px;
+            color: #d4edda; font-size: 0.8rem; font-weight: 600;
+            letter-spacing: 0.5px; text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .banner-hero .hero-title {
+            color: var(--white);
+            font-size: 3rem; font-weight: 900;
+            line-height: 1.15; margin-bottom: 8px;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .banner-hero .hero-subtitle {
+            color: rgba(255,255,255,0.85);
+            font-size: 1.1rem; font-weight: 400;
+            max-width: 520px; margin-bottom: 0;
+            text-shadow: 0 1px 8px rgba(0,0,0,0.2);
+        }
+
+        /* ============================================================
+           FITUR ITEMS (OVERLAY ON BANNER)
+           ============================================================ */
+        .fitur-banner-list {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            gap: 16px;
+            width: 90%;
+            max-width: 1100px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .fitur-banner-item {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 16px 22px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: var(--shadow-lg);
+            min-width: 200px;
+            flex: 1;
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .fitur-banner-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+        }
+
+        .fitur-banner-item .fitur-icon-wrap {
+            width: 46px; height: 46px;
+            border-radius: 12px;
+            background: var(--green-bg-light);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem; color: var(--green-dark);
+            flex-shrink: 0;
+        }
+
+        .fitur-banner-item .fitur-text b {
+            display: block;
+            font-size: 0.9rem; font-weight: 700;
+            color: var(--gray-800);
+        }
+
+        .fitur-banner-item .fitur-text p {
+            margin: 0;
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+
+        /* ============================================================
+           MAIN CONTENT
+           ============================================================ */
+        .main-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 60px 24px 0;
+        }
+
+        /* ============================================================
+           KPI STATS CARDS
+           ============================================================ */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 22px 20px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        }
+
+        .stat-card:nth-child(1)::before { background: var(--green-dark); }
+        .stat-card:nth-child(2)::before { background: #f59e0b; }
+        .stat-card:nth-child(3)::before { background: #3b82f6; }
+        .stat-card:nth-child(4)::before { background: #10b981; }
+
+        .stat-card .stat-icon {
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem; margin-bottom: 14px;
+        }
+
+        .stat-card:nth-child(1) .stat-icon { background: #e8f5e9; color: var(--green-dark); }
+        .stat-card:nth-child(2) .stat-icon { background: #fef3c7; color: #d97706; }
+        .stat-card:nth-child(3) .stat-icon { background: #dbeafe; color: #2563eb; }
+        .stat-card:nth-child(4) .stat-icon { background: #d1fae5; color: #059669; }
+
+        .stat-card .stat-label {
+            font-size: 0.78rem; font-weight: 600;
+            color: var(--gray-500);
+            text-transform: uppercase; letter-spacing: 0.3px;
+            margin-bottom: 4px;
+        }
+
+        .stat-card .stat-number {
+            font-size: 2rem; font-weight: 900;
+            color: var(--gray-900); line-height: 1.1;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .stat-link {
+            font-size: 0.78rem; font-weight: 600;
+            color: var(--green-dark);
+            display: inline-flex; align-items: center; gap: 4px;
+            padding: 5px 12px;
+            background: var(--green-bg-light);
+            border-radius: 50px;
+            transition: var(--transition);
+        }
+
+        .stat-card .stat-link:hover {
+            background: var(--green-pale);
+            color: #3d6b3a;
+        }
+
+        .stat-card .stat-link i { font-size: 0.7rem; transition: var(--transition); }
+        .stat-card .stat-link:hover i { transform: translateX(3px); }
+
+        /* ============================================================
+           SECTION TITLE
+           ============================================================ */
+        .section-title-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            margin-top: 48px;
+        }
+
+        .section-title-wrap .st-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title-wrap .st-left .st-icon {
+            width: 40px; height: 40px;
+            background: var(--green-bg-light);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--green-dark); font-size: 1.2rem;
+        }
+
+        .section-title-wrap .st-left h2 {
+            font-size: 1.3rem; font-weight: 800;
+            color: var(--gray-900); margin: 0;
+        }
+
+        .section-title-wrap .st-left p {
+            margin: 0; font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+
+        .section-title-wrap .st-link {
+            font-size: 0.85rem; font-weight: 600;
+            color: var(--green-dark);
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 8px 18px;
+            background: var(--green-bg-light);
+            border-radius: 50px;
+            transition: var(--transition);
+        }
+
+        .section-title-wrap .st-link:hover {
+            background: var(--green-pale);
+        }
+
+        /* ============================================================
+           ROOM GALLERY CARDS
+           ============================================================ */
+        .room-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .room-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .room-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .room-card .room-img-wrap {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .room-card .room-img-wrap img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .room-card:hover .room-img-wrap img {
+            transform: scale(1.08);
+        }
+
+        .room-card .room-img-wrap .room-status {
+            position: absolute;
+            top: 12px; right: 12px;
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.7rem; font-weight: 700;
+            background: var(--green-dark);
+            color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .room-card .room-img-wrap .room-status.available { background: var(--green-dark); }
+        .room-card .room-img-wrap .room-status.full { background: #ef4444; }
+
+        .room-card .room-body {
+            padding: 18px 20px 20px;
+        }
+
+        .room-card .room-body h5 {
+            font-size: 1.05rem; font-weight: 700;
+            color: var(--gray-900); margin-bottom: 6px;
+        }
+
+        .room-card .room-body .room-facilities {
+            display: flex; flex-wrap: wrap; gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .room-card .room-body .room-facilities span {
+            font-size: 0.7rem; font-weight: 600;
+            padding: 3px 10px;
+            background: var(--gray-100);
+            border-radius: 50px;
+            color: var(--gray-700);
+            display: inline-flex; align-items: center; gap: 4px;
+        }
+
+        .room-card .room-body .room-facilities span i {
+            font-size: 0.7rem;
+        }
+
+        .room-card .room-body .room-price {
+            font-size: 1.1rem; font-weight: 800;
+            color: var(--green-dark); margin-bottom: 12px;
+        }
+
+        .room-card .room-body .room-price small {
+            font-size: 0.7rem; font-weight: 500;
+            color: var(--gray-500);
+        }
+
+        .room-card .room-body .room-action {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 8px 20px;
+            background: var(--green-bg-light);
+            color: var(--green-dark);
+            border-radius: 50px;
+            font-size: 0.8rem; font-weight: 600;
+            transition: var(--transition);
+            border: 1.5px solid transparent;
+        }
+
+        .room-card .room-body .room-action:hover {
+            background: var(--white);
+            border-color: var(--green-dark);
+        }
+
+        /* ============================================================
+           BOTTOM GRID
+           ============================================================ */
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin: 32px 0 40px;
+        }
+
+        .content-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .content-card:hover { box-shadow: var(--shadow-md); }
+
+        .content-card .card-header-custom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .content-card .card-header-custom .card-title {
+            font-size: 1rem; font-weight: 700;
+            color: var(--gray-900);
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        .content-card .card-header-custom .card-title i {
+            color: var(--green-dark); font-size: 1.1rem;
+        }
+
+        .content-card .card-header-custom .card-action {
+            font-size: 0.8rem; font-weight: 600;
+            color: var(--green-dark);
+        }
+
+        .content-card .card-header-custom .card-action:hover { color: #3d6b3a; }
+
+        .activity-list { display: flex; flex-direction: column; gap: 0; }
+
+        .activity-item {
+            display: flex; align-items: flex-start; gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--gray-100);
+            transition: var(--transition);
+        }
+
+        .activity-item:last-child { border-bottom: none; }
+        .activity-item:hover { padding-left: 6px; }
+
+        .activity-item .activity-avatar {
+            width: 40px; height: 40px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.85rem;
+            color: var(--white); flex-shrink: 0;
+        }
+
+        .activity-item .activity-avatar.green { background: var(--green-dark); }
+        .activity-item .activity-avatar.blue { background: #3b82f6; }
+        .activity-item .activity-avatar.amber { background: #f59e0b; }
+        .activity-item .activity-avatar.purple { background: #8b5cf6; }
+        .activity-item .activity-avatar.red { background: #ef4444; }
+
+        .activity-item .activity-content { flex: 1; }
+        .activity-item .activity-content .activity-text {
+            font-size: 0.88rem; font-weight: 500;
+            color: var(--gray-800); margin-bottom: 2px;
+        }
+        .activity-item .activity-content .activity-text strong { color: var(--gray-900); }
+        .activity-item .activity-content .activity-time {
+            font-size: 0.75rem; color: var(--gray-500);
+        }
+
+        .activity-item .activity-badge {
+            font-size: 0.7rem; font-weight: 600;
+            padding: 2px 10px; border-radius: 50px; flex-shrink: 0;
+        }
+
+        .activity-badge.success { background: #d1fae5; color: #059669; }
+        .activity-badge.warning { background: #fef3c7; color: #d97706; }
+        .activity-badge.info { background: #dbeafe; color: #2563eb; }
+
+        .quick-stat-item {
+            display: flex; align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .quick-stat-item:last-child { border-bottom: none; }
+
+        .quick-stat-item .qs-left {
+            display: flex; align-items: center; gap: 12px;
+        }
+
+        .quick-stat-item .qs-left .qs-icon {
+            width: 40px; height: 40px;
+            border-radius: var(--radius-sm);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .quick-stat-item .qs-left .qs-icon.green-bg { background: #e8f5e9; color: var(--green-dark); }
+        .quick-stat-item .qs-left .qs-icon.blue-bg { background: #dbeafe; color: #2563eb; }
+        .quick-stat-item .qs-left .qs-icon.orange-bg { background: #fef3c7; color: #d97706; }
+
+        .quick-stat-item .qs-left .qs-label {
+            font-size: 0.85rem; font-weight: 500; color: var(--gray-700);
+        }
+
+        .quick-stat-item .qs-value {
+            font-size: 1.1rem; font-weight: 800; color: var(--gray-900);
+        }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+        .admin-footer {
+            text-align: center; padding: 24px;
+            color: var(--gray-500); font-size: 0.82rem;
+            border-top: 1px solid var(--gray-200); margin-top: 20px;
+        }
+
+        .admin-footer a { color: var(--green-dark); font-weight: 600; }
+
+        /* ============================================================
+           WHY KUSUMA (SIDEBOX)
+           ============================================================ */
+        .why-box {
+            background: linear-gradient(135deg, #e8f5e9, #f0f7ef);
+            border-radius: var(--radius-lg);
+            padding: 24px 20px;
+            text-align: center;
+        }
+
+        .why-box img {
+            width: 100px; margin-bottom: 12px;
+        }
+
+        .why-box h4 {
+            font-size: 1rem; font-weight: 700;
+            color: var(--green-dark); margin-bottom: 14px;
+        }
+
+        .why-box ul {
+            list-style: none; padding: 0; text-align: left;
+        }
+
+        .why-box ul li {
+            display: flex; align-items: center; gap: 10px;
+            padding: 8px 0; font-size: 0.85rem;
+            font-weight: 600; color: var(--gray-700);
+            border-bottom: 1px solid rgba(92, 146, 88, 0.1);
+        }
+
+        .why-box ul li:last-child { border-bottom: none; }
+        .why-box ul li i { color: var(--green-dark); font-size: 1rem; }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 992px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .room-gallery { grid-template-columns: repeat(2, 1fr); }
+            .bottom-grid { grid-template-columns: 1fr; }
+            .banner-hero .hero-title { font-size: 2.2rem; }
+            .fitur-banner-list { bottom: -50px; }
+        }
+
+        @media (max-width: 768px) {
+            .admin-navbar .navbar-brand .brand-title { font-size: 0.9rem; }
+            .admin-navbar .navbar-brand span { display: none; }
+            .nav-links { gap: 2px; }
+            .nav-links li a { padding: 6px 10px; font-size: 0.75rem; }
+            .nav-links li a span { display: none; }
+            .banner-hero { height: 300px; }
+            .banner-hero .hero-title { font-size: 1.6rem; }
+            .banner-hero .hero-subtitle { font-size: 0.9rem; }
+            .admin-profile .profile-info { display: none; }
+            .fitur-banner-list { position: static; transform: none; margin-top: 20px; width: 100%; }
+            .main-content { padding-top: 30px; }
+            .stats-grid { gap: 14px; }
+            .stat-card .stat-number { font-size: 1.5rem; }
+            .room-gallery { grid-template-columns: 1fr; }
+            .section-title-wrap { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .main-content { padding: 30px 16px 0; }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid { grid-template-columns: 1fr; }
+            .banner-hero .hero-title { font-size: 1.3rem; }
+            .nav-links li a span { display: none; }
+            .fitur-banner-item { min-width: 150px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+         TOP NAVBAR
+         ============================================================ -->
+    <nav class="admin-navbar">
+        <a href="#" class="navbar-brand">
+            <div class="brand-icon">
+                <i class="bi bi-house-heart-fill"></i>
+            </div>
+            <div>
+                <div class="brand-title">KUSUMA KOST</div>
+                <span>Dashboard Admin</span>
+            </div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="#" class="active"><i class="bi bi-house-door"></i> <span>Beranda</span></a></li>
+            <li><a href="#"><i class="bi bi-grid-3x3-gap"></i> <span>Kelola Kamar</span></a></li>
+            <li><a href="#"><i class="bi bi-card-checklist"></i> <span>Pemesanan</span></a></li>
+            <li><a href="#"><i class="bi bi-people"></i> <span>Pengguna</span></a></li>
+            <li><a href="#"><i class="bi bi-bar-chart"></i> <span>Laporan</span></a></li>
+            <li><a href="#"><i class="bi bi-person"></i> <span>Profil</span></a></li>
+        </ul>
+
+        <div class="admin-profile">
+            <div class="avatar">AD</div>
+            <div class="profile-info">
+                <div class="name">Admin Kusuma</div>
+                <div class="role">Super Admin</div>
+            </div>
+            <i class="bi bi-chevron-down chevron"></i>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+         BANNER HERO (BERANDA STYLE)
+         ============================================================ -->
+    <section class="banner-hero">
+        <div class="hero-fallback"></div>
+        <img
+            src="assets/images/banner-kos.jpeg"
+            alt="Gedung Kusuma Kost"
+            class="hero-bg"
+            onerror="this.style.display='none'"
+        >
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="bi bi-shield-check"></i>
+                Dashboard Admin Kusuma Kost
+            </div>
+            <h1 class="hero-title">Selamat Datang Kembali, Admin!</h1>
+            <p class="hero-subtitle">Kelola hunian impian dengan cerdas &amp; efisien.</p>
+        </div>
+
+        <!-- Fitur Items (overlapping banner bottom) -->
+        <div class="fitur-banner-list">
+            <div class="fitur-banner-item">
+                <div class="fitur-icon-wrap"><i class="bi bi-building"></i></div>
+                <div class="fitur-text">
+                    <b>Fasilitas Lengkap</b>
+                    <p>Kamar nyaman dan fasilitas memadai</p>
+                </div>
+            </div>
+            <div class="fitur-banner-item">
+                <div class="fitur-icon-wrap"><i class="bi bi-geo-alt"></i></div>
+                <div class="fitur-text">
+                    <b>Lokasi Strategis</b>
+                    <p>Dekat kampus dan pusat kota</p>
+                </div>
+            </div>
+            <div class="fitur-banner-item">
+                <div class="fitur-icon-wrap"><i class="bi bi-shield-check"></i></div>
+                <div class="fitur-text">
+                    <b>Keamanan 24 Jam</b>
+                    <p>Lingkungan aman dan CCTV</p>
+                </div>
+            </div>
+            <div class="fitur-banner-item">
+                <div class="fitur-icon-wrap"><i class="bi bi-wallet2"></i></div>
+                <div class="fitur-text">
+                    <b>Harga Terjangkau</b>
+                    <p>Sesuai fasilitas yang didapatkan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         MAIN CONTENT
+         ============================================================ -->
+    <div class="main-content">
+
+        <!-- KPI Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="bi bi-bed"></i></div>
+                <div class="stat-label">Total Kamar</div>
+                <div class="stat-number">24</div>
+                <a href="#" class="stat-link">Lihat Detail <i class="bi bi-arrow-right"></i></a>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="bi bi-calendar-check"></i></div>
+                <div class="stat-label">Kamar Terisi</div>
+                <div class="stat-number">18</div>
+                <a href="#" class="stat-link">Kelola Kamar <i class="bi bi-arrow-right"></i></a>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+                <div class="stat-label">Total Pengguna</div>
+                <div class="stat-number">142</div>
+                <a href="#" class="stat-link">Lihat Pengguna <i class="bi bi-arrow-right"></i></a>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="bi bi-cash-stack"></i></div>
+                <div class="stat-label">Total Pendapatan (Bulan Ini)</div>
+                <div class="stat-number">Rp 24.500.000</div>
+                <a href="#" class="stat-link">Lihat Laporan <i class="bi bi-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             GALLERY KAMAR SECTION
+             ============================================================ -->
+        <div class="section-title-wrap">
+            <div class="st-left">
+                <div class="st-icon"><i class="bi bi-images"></i></div>
+                <div>
+                    <h2>Galeri Kamar Kusuma Kost</h2>
+                    <p>Lihat langsung kondisi kamar terbaik kami</p>
+                </div>
+            </div>
+            <a href="#" class="st-link">
+                Lihat Semua Kamar <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="room-gallery">
+            <!-- Kamar Premium -->
+            <div class="room-card">
+                <div class="room-img-wrap">
+                    <img src="assets/images/kamar1.jpeg" alt="Kamar Premium"
+                         onerror="this.src='assets/images/km-premium.jpeg'">
+                    <span class="room-status available">Tersedia</span>
+                </div>
+                <div class="room-body">
+                    <h5>Kamar Premium</h5>
+                    <div class="room-facilities">
+                        <span><i class="bi bi-snow2"></i> AC</span>
+                        <span><i class="bi bi-wifi"></i> WiFi</span>
+                        <span><i class="bi bi-tv"></i> TV</span>
+                    </div>
+                    <div class="room-price">Rp 3.500.000 <small>/ bulan</small></div>
+                    <a href="#" class="room-action">
+                        Kelola Kamar <i class="bi bi-gear"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Kamar Deluxe -->
+            <div class="room-card">
+                <div class="room-img-wrap">
+                    <img src="assets/images/kamar2.jpeg" alt="Kamar Deluxe"
+                         onerror="this.src='assets/images/km-deluxe.jpeg'">
+                    <span class="room-status available">Tersedia</span>
+                </div>
+                <div class="room-body">
+                    <h5>Kamar Deluxe</h5>
+                    <div class="room-facilities">
+                        <span><i class="bi bi-snow2"></i> AC</span>
+                        <span><i class="bi bi-wifi"></i> WiFi</span>
+                        <span><i class="bi bi-droplet"></i> KM Dalam</span>
+                    </div>
+                    <div class="room-price">Rp 1.800.000 <small>/ bulan</small></div>
+                    <a href="#" class="room-action">
+                        Kelola Kamar <i class="bi bi-gear"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Kamar Standar -->
+            <div class="room-card">
+                <div class="room-img-wrap">
+                    <img src="assets/images/kamar3.jpeg" alt="Kamar Standar"
+                         onerror="this.src='assets/images/km-standar.jpeg'">
+                    <span class="room-status full">Tidak Tersedia</span>
+                </div>
+                <div class="room-body">
+                    <h5>Kamar Standar</h5>
+                    <div class="room-facilities">
+                        <span><i class="bi bi-wifi"></i> WiFi</span>
+                        <span><i class="bi bi-table"></i> Meja Belajar</span>
+                    </div>
+                    <div class="room-price">Rp 850.000 <small>/ bulan</small></div>
+                    <a href="#" class="room-action">
+                        Kelola Kamar <i class="bi bi-gear"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             BOTTOM GRID
+             ============================================================ -->
+        <div class="bottom-grid">
+
+            <!-- Recent Activity -->
+            <div class="content-card">
+                <div class="card-header-custom">
+                    <div class="card-title">
+                        <i class="bi bi-activity"></i>
+                        Aktivitas Terbaru
+                    </div>
+                    <a href="#" class="card-action">
+                        Lihat Semua <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-avatar green"><i class="bi bi-person"></i></div>
+                        <div class="activity-content">
+                            <div class="activity-text"><strong>Budi Santoso</strong> melakukan pemesanan <strong>Kamar Premium</strong></div>
+                            <div class="activity-time">2 menit yang lalu</div>
+                        </div>
+                        <span class="activity-badge success">Baru</span>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-avatar blue"><i class="bi bi-person"></i></div>
+                        <div class="activity-content">
+                            <div class="activity-text"><strong>Siti Rahmawati</strong> memperbarui profil</div>
+                            <div class="activity-time">15 menit yang lalu</div>
+                        </div>
+                        <span class="activity-badge info">Update</span>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-avatar amber"><i class="bi bi-person"></i></div>
+                        <div class="activity-content">
+                            <div class="activity-text"><strong>Dwi Prasetyo</strong> membatalkan pemesanan <strong>Kamar Deluxe</strong></div>
+                            <div class="activity-time">1 jam yang lalu</div>
+                        </div>
+                        <span class="activity-badge warning">Batal</span>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-avatar purple"><i class="bi bi-person"></i></div>
+                        <div class="activity-content">
+                            <div class="activity-text"><strong>Admin</strong> mengonfirmasi pembayaran <strong>Kamar Standar</strong></div>
+                            <div class="activity-time">2 jam yang lalu</div>
+                        </div>
+                        <span class="activity-badge success">Selesai</span>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-avatar red"><i class="bi bi-person"></i></div>
+                        <div class="activity-content">
+                            <div class="activity-text"><strong>Ahmad Fauzi</strong> mendaftar sebagai pengguna baru</div>
+                            <div class="activity-time">3 jam yang lalu</div>
+                        </div>
+                        <span class="activity-badge info">Baru</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Quick Stats + Why Kusuma -->
+            <div>
+                <div class="content-card mb-3">
+                    <div class="card-header-custom">
+                        <div class="card-title">
+                            <i class="bi bi-pie-chart"></i>
+                            Ringkasan Cepat
+                        </div>
+                    </div>
+
+                    <div class="quick-stat-item">
+                        <div class="qs-left">
+                            <div class="qs-icon green-bg"><i class="bi bi-house-door"></i></div>
+                            <div class="qs-label">Kamar Tersedia</div>
+                        </div>
+                        <div class="qs-value">6</div>
+                    </div>
+                    <div class="quick-stat-item">
+                        <div class="qs-left">
+                            <div class="qs-icon blue-bg"><i class="bi bi-clock"></i></div>
+                            <div class="qs-label">Pemesanan Hari Ini</div>
+                        </div>
+                        <div class="qs-value">4</div>
+                    </div>
+                    <div class="quick-stat-item">
+                        <div class="qs-left">
+                            <div class="qs-icon orange-bg"><i class="bi bi-exclamation-circle"></i></div>
+                            <div class="qs-label">Menunggu Konfirmasi</div>
+                        </div>
+                        <div class="qs-value">3</div>
+                    </div>
+                    <div class="quick-stat-item">
+                        <div class="qs-left">
+                            <div class="qs-icon green-bg"><i class="bi bi-star"></i></div>
+                            <div class="qs-label">Ulasan Baru</div>
+                        </div>
+                        <div class="qs-value">7</div>
+                    </div>
+                    <div class="quick-stat-item">
+                        <div class="qs-left">
+                            <div class="qs-icon blue-bg"><i class="bi bi-building"></i></div>
+                            <div class="qs-label">Kamar Maintenance</div>
+                        </div>
+                        <div class="qs-value">1</div>
+                    </div>
+                </div>
+
+                <!-- Why Kusuma Kost Box -->
+                <div class="why-box">
+                    <img src="assets/images/logo-kost2.png" alt="Kusuma Kost Logo"
+                         onerror="this.style.display='none'">
+                    <h4>Mengapa Harus Kusuma Kost?</h4>
+                    <ul>
+                        <li><i class="bi bi-check-circle-fill"></i> Kamar bersih dan nyaman</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Fasilitas lengkap</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Keamanan terjamin</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Harga terjangkau</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ============================================================
+         FOOTER
+         ============================================================ -->
+    <footer class="admin-footer">
+        Copyright &copy; Designed &amp; Developed by <a href="#">Kusuma Kost</a> 2026. All rights reserved.
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
