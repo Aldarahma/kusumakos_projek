@@ -60,48 +60,48 @@
                         <div class="notif-icon" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             <i class="icon-bell"></i>
                             @if($newNotifCount > 0)
-                                <span class="notif-badge">{{ $newNotifCount > 99 ? '99+' : $newNotifCount }}</span>
+                            <span class="notif-badge">{{ $newNotifCount > 99 ? '99+' : $newNotifCount }}</span>
                             @endif
                         </div>
                         <div class="dropdown-menu dropdown-menu-right notif-menu animated fadeIn">
                             <div class="notif-menu-header">
                                 <h6>Notifikasi</h6>
                                 @if($newNotifCount > 0)
-                                    <span class="notif-menu-count">{{ $newNotifCount }} baru</span>
+                                <span class="notif-menu-count">{{ $newNotifCount }} baru</span>
                                 @endif
                             </div>
                             <div class="notif-menu-body">
                                 @forelse($recentNotifs as $notif)
-                                    <div class="dropdown-item notif-item {{ !$notif->is_read ? 'notif-item-unread' : '' }}"
-                                         style="cursor:default;">
-                                        <div class="notif-item-icon">
-                                            @if($notif->type == 'booking' || $notif->type == 'booking_status')
-                                                <i class="bi bi-calendar-check"></i>
-                                            @else
-                                                <i class="bi bi-chat-dots"></i>
-                                            @endif
-                                        </div>
-                                        <div class="notif-item-content">
-                                            <strong>{{ $notif->title }}</strong>
-                                            <small>{{ $notif->created_at->diffForHumans() }}</small>
-                                        </div>
-                                        @if(!$notif->is_read)
-                                            <span class="notif-dot"></span>
+                                <div class="dropdown-item notif-item {{ !$notif->is_read ? 'notif-item-unread' : '' }}"
+                                    style="cursor:default;">
+                                    <div class="notif-item-icon">
+                                        @if($notif->type == 'booking' || $notif->type == 'booking_status')
+                                        <i class="bi bi-calendar-check"></i>
+                                        @else
+                                        <i class="bi bi-chat-dots"></i>
                                         @endif
                                     </div>
-                                @empty
-                                    <div class="notif-empty">
-                                        <i class="bi bi-bell-slash"></i>
-                                        <p>Tidak ada notifikasi</p>
+                                    <div class="notif-item-content">
+                                        <strong>{{ $notif->title }}</strong>
+                                        <small>{{ $notif->created_at->diffForHumans() }}</small>
                                     </div>
+                                    @if(!$notif->is_read)
+                                    <span class="notif-dot"></span>
+                                    @endif
+                                </div>
+                                @empty
+                                <div class="notif-empty">
+                                    <i class="bi bi-bell-slash"></i>
+                                    <p>Tidak ada notifikasi</p>
+                                </div>
                                 @endforelse
                             </div>
                             @if($recentNotifs->isNotEmpty())
-                                <div class="notif-menu-footer">
-                                    <a href="/notifikasi" style="cursor:pointer;">
-                                        Lihat Semua
-                                    </a>
-                                </div>
+                            <div class="notif-menu-footer">
+                                <a href="/notifikasi" style="cursor:pointer;">
+                                    Lihat Semua
+                                </a>
+                            </div>
                             @endif
                         </div>
                     </div>
@@ -217,9 +217,9 @@
                             Hubungi kami via WhatsApp
                         </small>
                         <a href="https://wa.me/6281234567890?text=Halo%20Kusuma%20Kost,%20saya%20ingin%20bertanya"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="help-box-wa-btn">
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="help-box-wa-btn">
                             <i class="bi bi-whatsapp"></i>
                             WhatsApp
                         </a>
@@ -237,7 +237,7 @@
         <!--********************************** Footer start ***********************************-->
         <div class="footer">
             <div class="copyright">
-                <p>Copyright &copy; Designed & Developed by <a href="https://themeforest.net/user/kusumakos">kusumakos</a> 2018</p>
+                <p>Copyright &copy; Designed & Developed by <a href="https://themeforest.net/user/kusumakos">kusumakos</a> 2026</p>
             </div>
         </div> <!--********************************** Footer end ***********************************-->
     </div> <!--********************************** Main wrapper end ***********************************--> <!--********************************** Scripts ***********************************-->

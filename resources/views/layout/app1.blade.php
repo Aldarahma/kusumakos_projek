@@ -29,7 +29,7 @@
 
             <a href="/" class="brand-logo">
                 <img src="{{ asset('assets/images/logo-kost.JPEG') }}" alt="Logo Kusuma Kost">
-                
+
             </a>
 
         </div> <!--********************************** Nav header end ***********************************--> <!--********************************** Header start ***********************************-->
@@ -51,10 +51,10 @@
                 @auth
                 <div class="header-right">
                     <ul class="clearfix">
-                        
+
                         <li class="icons dropdown">
                             <div class="user-img c-pointer position-relative" data-toggle="dropdown">
-                                
+
                                 <img src="/assets/images/user/1.png" height="40" width="40" alt="">
                                 <span class="admin-name">Admin Cantik</span>
                             </div>
@@ -151,7 +151,7 @@
         <!--********************************** Footer start ***********************************-->
         <div class="footer">
             <div class="copyright">
-                <p>Copyright &copy; Designed & Developed by <a href="https://themeforest.net/user/kusumakos">kusumakos</a> 2018</p>
+                <p>Copyright &copy; Designed & Developed by <a href="https://themeforest.net/user/kusumakos">kusumakos</a> 2026</p>
             </div>
         </div> <!--********************************** Footer end ***********************************-->
     </div> <!--********************************** Main wrapper end ***********************************--> <!--********************************** Scripts ***********************************-->
